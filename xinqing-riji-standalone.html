@@ -153,6 +153,67 @@
       .week-block h3{font-size:17px;margin:0 0 6px;font-weight:700;letter-spacing:.08em;}
       .week-block p{margin:2px 0;font-size:14.5px;color:var(--zen-ink-60);line-height:1.95;}
       .week-block p b{color:var(--zen-ink);}
+      .hist-note{font-size:12.5px;color:var(--zen-ink-40);margin:10px 0 2px;line-height:1.9;}
+      .hist-item{padding:15px 2px 13px;border-bottom:1px solid var(--zen-line-soft);}
+      .hist-item:first-child{border-top:1px solid var(--zen-line-soft);}
+      .hist-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;}
+      .hist-date{font-weight:700;font-size:15.5px;}
+      .hist-mood{font-size:13px;color:var(--zen-seal);font-weight:600;white-space:nowrap;}
+      .hist-tags{font-size:13px;color:var(--zen-seal);margin-top:2px;}
+      .hist-note-text{margin:4px 0 0;font-size:14.5px;line-height:1.9;}
+      .hist-note-text.hist-none{color:var(--zen-ink-40);}
+      .hist-actions{margin-top:6px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+      .hist-actions button{background:none;border:none;font-size:13px;padding:4px 2px;min-height:2rem;}
+      .hist-del{color:var(--zen-ink-40);text-decoration:underline;}
+      .hist-confirm{color:var(--zen-seal);font-weight:700;text-decoration:underline;}
+      .hist-cancel{color:var(--zen-ink-60);text-decoration:underline;}
+      .hist-confirm-q{font-size:13px;color:var(--zen-seal);}
+
+      /* ---------- low-mood alert ---------- */
+      .low-alert{display:none;margin-top:22px;border:1px solid var(--zen-seal);border-radius:var(--zen-radius);padding:20px 20px 14px;position:relative;background:rgba(255,255,255,.25);}
+      .low-alert.show{display:block;animation:viewIn .6s ease;}
+      .low-alert .la-seal{position:absolute;top:-13px;left:16px;background:var(--zen-paper);padding:0 8px;color:var(--zen-seal);font-weight:900;font-size:14px;letter-spacing:.3em;}
+      .low-alert p{margin:4px 0 8px;font-size:14.5px;line-height:2;}
+      .low-alert video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin:12px 0 4px;border:1px solid var(--zen-line);border-radius:var(--zen-radius);background:var(--zen-ink);}
+      .low-alert .la-close{margin:8px 0 6px;color:var(--zen-ink-60);font-size:14px;}
+
+      /* ---------- calendar ---------- */
+      .cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;}
+      .cal-title{font-size:17px;font-weight:700;letter-spacing:.14em;}
+      .cal-nav{background:transparent;border:1px solid var(--zen-line);border-radius:var(--zen-radius);padding:6px 16px;font-size:14px;color:var(--zen-ink-60);min-height:2.3rem;transition:all .3s;}
+      .cal-nav:active{border-color:var(--zen-seal);color:var(--zen-seal);}
+      .cal-week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:16px;}
+      .cal-week span{text-align:center;font-size:11.5px;color:var(--zen-ink-40);letter-spacing:.2em;padding:2px 0;}
+      .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:5px;}
+      .cal-cell{
+        aspect-ratio:1/1;border:1px solid var(--zen-line-soft);border-radius:var(--zen-radius);
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+        font-size:14px;line-height:1.25;color:var(--zen-ink-60);background:transparent;padding:2px;min-height:0;
+      }
+      .cal-cell .cal-mood{font-size:10px;letter-spacing:.06em;}
+      .cal-cell.empty{border-color:transparent;background:transparent;}
+      .cal-cell.future{opacity:.38;}
+      .cal-cell.has{cursor:pointer;font-weight:600;}
+      .cal-cell.m1{background:#8B3A2F;border-color:#8B3A2F;color:#F3EDE0;}
+      .cal-cell.m2{background:#C08A7A;border-color:#C08A7A;color:#2E2320;}
+      .cal-cell.m3{background:#D9D2BE;border-color:#CFC6AC;color:#4A4638;}
+      .cal-cell.m4{background:#7A8A6D;border-color:#7A8A6D;color:#F0EFE4;}
+      .cal-cell.m5{background:#3F4A3A;border-color:#3F4A3A;color:#EDEAD9;}
+      .cal-cell.today{box-shadow:inset 0 0 0 1.5px var(--zen-ink);}
+      .cal-cell.selected{box-shadow:inset 0 0 0 2px var(--zen-ink),0 0 0 1.5px var(--zen-seal);}
+      .cal-cell.today.selected{box-shadow:inset 0 0 0 2px var(--zen-ink),0 0 0 1.5px var(--zen-seal);}
+      .cal-legend{display:flex;align-items:center;gap:6px;margin-top:14px;font-size:11.5px;color:var(--zen-ink-40);flex-wrap:wrap;}
+      .cal-legend i{width:14px;height:14px;border-radius:1px;display:inline-block;flex:none;}
+      .cal-legend .lg1{background:#8B3A2F;} .cal-legend .lg2{background:#C08A7A;} .cal-legend .lg3{background:#D9D2BE;}
+      .cal-legend .lg4{background:#7A8A6D;} .cal-legend .lg5{background:#3F4A3A;}
+
+      /* ---------- backup ---------- */
+      .backup-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center;}
+      .backup-msg{font-size:13.5px;color:var(--zen-seal);min-height:22px;margin:8px 2px 0;}
+      .import-confirm{display:none;margin-top:10px;border:1px solid var(--zen-seal);border-radius:var(--zen-radius);padding:13px 16px;font-size:14px;}
+      .import-confirm.show{display:block;animation:viewIn .4s ease;}
+      .import-confirm p{margin:0 0 10px;line-height:1.9;}
+      .import-confirm .ic-btns{display:flex;gap:10px;flex-wrap:wrap;}
 
       /* ---------- sound ---------- */
       .reco-box{margin-top:24px;border:1px solid var(--zen-ink);border-radius:var(--zen-radius);padding:20px;position:relative;}
@@ -321,6 +382,13 @@
         <p class="greet" id="greetLine">你好</p>
         <p class="greet-date" id="todayLine"></p>
 
+        <div class="low-alert" id="lowAlert" role="note" aria-live="polite">
+          <span class="la-seal">陪你</span>
+          <p>注意到你这几天过得不太容易——连着几天的记录，心情都停在低处。这样的日子谁都会有，不用责怪自己，也不用一个人硬撑着。</p>
+          <video id="careVideo" src="wabi-sabi-cat.mp4" muted loop playsinline controls preload="metadata" aria-label="侘寂小院里安安静静待着的猫咪短片"></video>
+          <p class="la-close">先陪自己待一会儿。看看猫，晒晒太阳，什么都不用做，也没关系。</p>
+        </div>
+
         <p class="ask">此刻，心情如何？</p>
         <div class="mood-row" id="moodRow" role="group" aria-label="选择此刻心情"></div>
 
@@ -361,12 +429,43 @@
         <div class="day-detail" id="dayDetail"></div>
 
         <hr class="rule" />
+        <h2 class="view-title">情绪日历</h2>
+        <p class="view-sub">一格一天，颜色深浅就是那天的心情：偏朱红是低处，偏墨绿是晴天。点任意一格，回看那一天。</p>
+        <div class="cal-head">
+          <button type="button" class="cal-nav" id="calPrev" aria-label="上个月">‹ 上月</button>
+          <span class="cal-title" id="calTitle"></span>
+          <button type="button" class="cal-nav" id="calNext" aria-label="下个月">下月 ›</button>
+        </div>
+        <div class="cal-week" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend" aria-hidden="true"><span>低</span><i class="lg1"></i><i class="lg2"></i><i class="lg3"></i><i class="lg4"></i><i class="lg5"></i><span>高</span><span style="margin-left:8px;">空格 = 那天没有记录</span></div>
+        <div class="day-detail" id="calDetail"></div>
+
+        <hr class="rule" />
         <h2 class="view-title">触发因素</h2>
         <p class="view-sub">近十四日里，每个因素出现的天数与那些天的心情均分。朱红者，均分偏低，值得留意。</p>
         <div class="insight" id="insightBox"></div>
         <div id="anaList" style="margin-top:14px;"></div>
 
         <div class="week-block" id="weekCard"></div>
+
+        <hr class="rule" />
+        <h2 class="view-title">历史日记</h2>
+        <p class="hist-note">你记下的每一天都在这里，按日期从新到旧排列，十四天以前的旧记录也能翻到。记录保存在这台设备的浏览器中（本机存储），换设备或清除浏览器数据会丢失——可以导出一份备份文件收好，换设备时再导入回来。</p>
+        <div class="backup-row">
+          <button type="button" class="btn ghost" id="exportBtn">导出备份</button>
+          <button type="button" class="btn ghost" id="importBtn">导入备份</button>
+          <input type="file" id="importFile" accept=".json,application/json" style="display:none;" aria-label="选择备份文件" />
+        </div>
+        <p class="backup-msg" id="backupMsg" aria-live="polite"></p>
+        <div class="import-confirm" id="importConfirm">
+          <p id="importConfirmText"></p>
+          <div class="ic-btns">
+            <button type="button" class="btn ghost-seal" id="importYes">覆盖并导入</button>
+            <button type="button" class="btn ghost" id="importNo">取消</button>
+          </div>
+        </div>
+        <div id="histList" style="margin-top:10px;"></div>
       </section>
 
       <!-- 视图三：声音 -->
@@ -894,6 +993,43 @@
           + "<p>本周共记录 <b>" + week.length + " 天</b>。" + (week.length>=5 ? "记录得很勤，这份坚持本身就很了不起。" : "每一次记录都算数，谢谢你愿意停下来看看自己。") + "</p>";
       }
 
+      /* ================= 历史日记（全部记录回看） ================= */
+      function renderHistory(){
+        var list = document.getElementById("histList");
+        var sorted = entries.slice().sort(function(a,b){ return a.date<b.date ? 1 : (a.date>b.date ? -1 : 0); });
+        list.innerHTML = "";
+        if (!sorted.length){
+          list.innerHTML = '<p class="ana-empty">还没有任何记录。去「记录」里写下今天的第一条吧。</p>';
+          return;
+        }
+        sorted.forEach(function(e){
+          var item = document.createElement("div");
+          item.className = "hist-item";
+          item.innerHTML =
+            '<div class="hist-head"><span class="hist-date">' + prettyDate(e.date) + (e.date===todayStr() ? "（今天）" : "") + '</span>'
+            + '<span class="hist-mood">' + moodLabel(e.mood) + " · " + e.mood + " 分" + (e.energy ? " · 精力 " + e.energy + " 分" : "") + '</span></div>'
+            + ((e.tags && e.tags.length) ? '<div class="hist-tags">影响因素：' + e.tags.join("、") + '</div>' : '')
+            + (e.note ? '<p class="hist-note-text">“' + esc(e.note) + '”</p>' : '<p class="hist-note-text hist-none">那天没有写日记。</p>')
+            + '<div class="hist-actions"><button type="button" class="hist-del">删除这条</button></div>';
+          var delBtn = item.querySelector(".hist-del");
+          delBtn.addEventListener("click", function(){
+            var actions = item.querySelector(".hist-actions");
+            actions.innerHTML = '<span class="hist-confirm-q">确定删掉这一天的记录吗？删了就找不回来了。</span>'
+              + '<button type="button" class="hist-confirm">确认删除</button>'
+              + '<button type="button" class="hist-cancel">取消</button>';
+            actions.querySelector(".hist-confirm").addEventListener("click", function(){
+              entries = entries.filter(function(x){ return x.date !== e.date; });
+              saveEntries(entries);
+              var dd = document.getElementById("dayDetail");
+              dd.className = "day-detail"; dd.innerHTML = "";
+              renderAll();
+            });
+            actions.querySelector(".hist-cancel").addEventListener("click", function(){ renderHistory(); });
+          });
+          list.appendChild(item);
+        });
+      }
+
       /* ================= 呼吸练习 4-4-6 ================= */
       var breath = { running:false, phase:"idle", t:0, cycles:0, elapsed:0, lastTs:0, raf:0 };
       var PHASES = [
@@ -1368,11 +1504,159 @@
       });
 
       /* ================= 总渲染 ================= */
+      /* ================= 连续低落提醒 ================= */
+      function renderLowAlert(){
+        var box = document.getElementById("lowAlert");
+        var t = todayStr(), ok = true;
+        for (var i=0;i<3;i++){
+          var e = entryOn(addDays(t, -i));
+          if (!e || e.mood > 2){ ok = false; break; }
+        }
+        box.className = "low-alert" + (ok ? " show" : "");
+        var vid = document.getElementById("careVideo");
+        if (vid){
+          if (ok){ var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){}); }
+          else { vid.pause(); }
+        }
+      }
+
+      /* ================= 情绪日历 ================= */
+      var calCursor = (function(){ var d = new Date(); return { y: d.getFullYear(), m: d.getMonth() }; })();
+      var calSelected = null;
+      function renderCalendar(){
+        var y = calCursor.y, m = calCursor.m;
+        document.getElementById("calTitle").textContent = y + " 年 " + (m+1) + " 月";
+        var first = new Date(y, m, 1);
+        var offset = (first.getDay() + 6) % 7;
+        var daysInMonth = new Date(y, m+1, 0).getDate();
+        var grid = document.getElementById("calGrid");
+        grid.innerHTML = "";
+        var i, ds;
+        for (i=0;i<offset;i++){
+          var sp = document.createElement("span");
+          sp.className = "cal-cell empty";
+          grid.appendChild(sp);
+        }
+        for (var d=1; d<=daysInMonth; d++){
+          ds = y + "-" + pad(m+1) + "-" + pad(d);
+          var e = entryOn(ds);
+          var cell;
+          if (e){
+            cell = document.createElement("button");
+            cell.type = "button";
+            cell.setAttribute("aria-label", prettyDate(ds) + " 心情" + e.mood + "分 " + moodLabel(e.mood));
+            (function(dateStr){
+              cell.addEventListener("click", function(){
+                calSelected = dateStr;
+                renderCalendar();
+                showCalDetail(dateStr);
+              });
+            })(ds);
+          } else {
+            cell = document.createElement("span");
+          }
+          cell.className = "cal-cell" + (e ? " has m" + e.mood : "")
+            + (ds===todayStr() ? " today" : "")
+            + (ds>todayStr() ? " future" : "")
+            + (calSelected===ds ? " selected" : "");
+          cell.innerHTML = "<span>" + d + "</span>" + (e ? '<span class="cal-mood">' + e.mood + " 分</span>" : "");
+          grid.appendChild(cell);
+        }
+        var cd = document.getElementById("calDetail");
+        if (calSelected && !entryOn(calSelected)){ calSelected = null; cd.className = "day-detail"; cd.innerHTML = ""; }
+        else if (calSelected){ showCalDetail(calSelected); }
+      }
+      function showCalDetail(dateStr){
+        var e = entryOn(dateStr);
+        var box = document.getElementById("calDetail");
+        if (!e){ box.className = "day-detail"; box.innerHTML = ""; return; }
+        box.className = "day-detail show";
+        box.innerHTML =
+          '<div class="dd-head">' + prettyDate(dateStr) + (dateStr===todayStr() ? "（今天）" : "") + " · " + moodLabel(e.mood) + "（" + e.mood + " 分）" + (e.energy ? " · 精力 " + e.energy + " 分" : "") + "</div>" +
+          (e.tags && e.tags.length ? '<div class="dd-tags">影响因素：' + e.tags.join("、") + "</div>" : "") +
+          (e.note ? '<div class="dd-note">“' + esc(e.note) + '”</div>' : '<div class="dd-note">那天没有写日记。</div>');
+      }
+      document.getElementById("calPrev").addEventListener("click", function(){
+        calCursor.m--; if (calCursor.m<0){ calCursor.m=11; calCursor.y--; }
+        renderCalendar();
+      });
+      document.getElementById("calNext").addEventListener("click", function(){
+        calCursor.m++; if (calCursor.m>11){ calCursor.m=0; calCursor.y++; }
+        renderCalendar();
+      });
+
+      /* ================= 导出 / 导入备份 ================= */
+      var pendingImport = null;
+      function backupMsg(t){ document.getElementById("backupMsg").textContent = t || ""; }
+      document.getElementById("exportBtn").addEventListener("click", function(){
+        var payload = { app: "xinqing-riji", version: 1, exportedAt: new Date().toISOString(), entries: entries };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "xinqing-riji-backup-" + todayStr() + ".json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+        backupMsg("备份已导出，共 " + entries.length + " 条记录。把这个文件收好，换设备时用「导入备份」就能恢复。");
+      });
+      document.getElementById("importBtn").addEventListener("click", function(){
+        document.getElementById("importFile").click();
+      });
+      document.getElementById("importFile").addEventListener("change", function(){
+        var file = this.files && this.files[0];
+        this.value = "";
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function(){
+          var parsed = null;
+          try { parsed = JSON.parse(String(reader.result || "")); } catch(err){}
+          var arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.entries) ? parsed.entries : null);
+          if (!arr){ backupMsg("这个文件读不懂，可能不是心晴日记的备份文件，换一个试试。"); return; }
+          var clean = arr.filter(function(x){
+            return x && typeof x.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.date)
+              && typeof x.mood === "number" && x.mood>=1 && x.mood<=5;
+          }).map(function(x){
+            return { date: x.date, mood: x.mood, tags: Array.isArray(x.tags) ? x.tags.filter(function(t){ return typeof t==="string"; }) : [],
+                     energy: (typeof x.energy==="number" ? x.energy : 0), note: (typeof x.note==="string" ? x.note : "") };
+          });
+          if (!clean.length){ backupMsg("备份文件里没有找到有效的记录。"); return; }
+          pendingImport = clean;
+          document.getElementById("importConfirmText").textContent =
+            "备份里共有 " + clean.length + " 条记录。导入会覆盖当前这台设备上的 " + entries.length + " 条记录，覆盖后无法恢复，确定要导入吗？";
+          document.getElementById("importConfirm").className = "import-confirm show";
+          backupMsg("");
+        };
+        reader.onerror = function(){ backupMsg("文件读取失败，再试一次。"); };
+        reader.readAsText(file);
+      });
+      document.getElementById("importYes").addEventListener("click", function(){
+        if (!pendingImport) return;
+        entries = pendingImport;
+        pendingImport = null;
+        saveEntries(entries);
+        document.getElementById("importConfirm").className = "import-confirm";
+        var t = entryOn(todayStr());
+        selMood = 0; selTags = {}; selEnergy = 0;
+        if (t) fillFormFrom(t);
+        renderAll();
+        backupMsg("导入完成，已恢复 " + entries.length + " 条记录。曲线、日历和历史日记都更新好了。");
+      });
+      document.getElementById("importNo").addEventListener("click", function(){
+        pendingImport = null;
+        document.getElementById("importConfirm").className = "import-confirm";
+        backupMsg("已取消导入，当前的记录没有变化。");
+      });
+
       function renderAll(){
         renderHead();
         renderTodayDone();
+        renderLowAlert();
         renderChart();
+        renderCalendar();
         renderAnalysis();
+        renderHistory();
         renderReco();
       }
       var existing = entryOn(todayStr());
