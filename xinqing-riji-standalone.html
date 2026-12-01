@@ -177,6 +177,13 @@
       .low-alert video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin:12px 0 4px;border:1px solid var(--zen-line);border-radius:var(--zen-radius);background:var(--zen-ink);}
       .low-alert .la-close{margin:8px 0 6px;color:var(--zen-ink-60);font-size:14px;}
 
+      /* ---------- companion (calm view, always on) ---------- */
+      .companion-box{margin-top:30px;border:1px solid var(--zen-line);border-radius:var(--zen-radius);padding:20px 20px 14px;position:relative;}
+      .companion-box .cp-seal{position:absolute;top:-13px;left:16px;background:var(--zen-paper);padding:0 8px;color:var(--zen-seal);font-weight:900;font-size:14px;letter-spacing:.3em;}
+      .companion-box p{margin:4px 0 6px;font-size:15px;line-height:2;}
+      .companion-box .cp-close{color:var(--zen-ink-60);font-size:14px;}
+      .companion-box video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin:12px 0 6px;border:1px solid var(--zen-line);border-radius:var(--zen-radius);background:var(--zen-ink);}
+
       /* ---------- calendar ---------- */
       .cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;}
       .cal-title{font-size:17px;font-weight:700;letter-spacing:.14em;}
@@ -384,7 +391,7 @@
 
         <div class="low-alert" id="lowAlert" role="note" aria-live="polite">
           <span class="la-seal">陪你</span>
-          <p>注意到你这几天过得不太容易——连着几天的记录，心情都停在低处。这样的日子谁都会有，不用责怪自己，也不用一个人硬撑着。</p>
+          <p id="lowAlertText">注意到你这几天过得不太容易——连着几天的记录，心情都停在低处。这样的日子谁都会有，不用责怪自己，也不用一个人硬撑着。</p>
           <video id="careVideo" src="wabi-sabi-cat.mp4" muted loop playsinline controls preload="metadata" aria-label="侘寂小院里安安静静待着的猫咪短片"></video>
           <p class="la-close">先陪自己待一会儿。看看猫，晒晒太阳，什么都不用做，也没关系。</p>
         </div>
@@ -515,6 +522,13 @@
       <section class="view" id="view-calm" aria-label="放松">
         <h2 class="view-title">放松</h2>
         <p class="view-sub">不必全做，挑一件顺手的，给自己留几分钟慢时光。</p>
+
+        <div class="companion-box">
+          <span class="cp-seal">陪你待一会儿</span>
+          <p>不用等心情好起来，也不用等低落好几天——任何时候想停下来，就点开这段小短片。侘寂小院里，两只猫安安静静地待着，陪你待一会儿。</p>
+          <video id="companionVideo" src="wabi-sabi-cat.mp4" muted loop playsinline controls preload="metadata" aria-label="侘寂风格猫咪治愈短片"></video>
+          <p class="cp-close">看看猫，晒晒太阳，什么都不用做，也没关系。</p>
+        </div>
 
         <div class="tool">
           <h3>呼吸练习 · 四四六</h3>
@@ -1504,18 +1518,27 @@
       });
 
       /* ================= 总渲染 ================= */
-      /* ================= 连续低落提醒 ================= */
+      /* ================= 低落关怀卡 ================= */
+      /* 触发：今日心情 ≤2 分当天即出现；连续 3 天 ≤2 时换一段更郑重的文案。 */
       function renderLowAlert(){
         var box = document.getElementById("lowAlert");
-        var t = todayStr(), ok = true;
+        var txt = document.getElementById("lowAlertText");
+        var t = todayStr(), streak = true;
         for (var i=0;i<3;i++){
           var e = entryOn(addDays(t, -i));
-          if (!e || e.mood > 2){ ok = false; break; }
+          if (!e || e.mood > 2){ streak = false; break; }
         }
-        box.className = "low-alert" + (ok ? " show" : "");
+        var todayE = entryOn(t);
+        var show = streak || !!(todayE && todayE.mood <= 2);
+        if (txt){
+          txt.textContent = streak
+            ? "注意到你这几天过得不太容易——连着几天的记录，心情都停在低处。这样的日子谁都会有，不用责怪自己，也不用一个人硬撑着。"
+            : "今天的你，心情停在低处。没关系，先不用急着好起来——看看这段小短片，陪自己待一会儿，就很好。";
+        }
+        box.className = "low-alert" + (show ? " show" : "");
         var vid = document.getElementById("careVideo");
         if (vid){
-          if (ok){ var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){}); }
+          if (show){ var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){}); }
           else { vid.pause(); }
         }
       }
