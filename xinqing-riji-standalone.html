@@ -1,0 +1,1386 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>心晴日记 · 情绪日记与自我关怀</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        color-scheme: light;
+        --zen-paper:#EEE9DF;
+        --zen-paper-2:#E7E0D0;
+        --zen-ink:#252822;
+        --zen-ink-60:rgba(37,40,34,.62);
+        --zen-ink-40:rgba(37,40,34,.40);
+        --zen-line:rgba(37,40,34,.16);
+        --zen-line-soft:rgba(37,40,34,.09);
+        --zen-seal:#8B3A2F;
+        --zen-serif:"Noto Serif SC",Georgia,"Songti SC","STSong",serif;
+        --zen-radius:2px;
+      }
+      *{box-sizing:border-box;}
+      html{-webkit-text-size-adjust:100%;}
+      body{
+        margin:0;color:var(--zen-ink);
+        font-family:var(--zen-serif);
+        font-size:15px;line-height:1.9;letter-spacing:.02em;
+        background-color:var(--zen-paper);
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.15 0 0 0 0 0.16 0 0 0 0 0.13 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+        padding-bottom:86px;
+      }
+      body.has-player{padding-bottom:140px;}
+      button{font-family:inherit;cursor:pointer;color:inherit;}
+      button,[role="button"],select,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem;}
+      .app{max-width:680px;margin:0 auto;padding:0 22px;}
+
+      /* ---------- masthead ---------- */
+      .masthead{
+        display:flex;justify-content:space-between;align-items:flex-end;gap:16px;
+        padding:30px 2px 18px;border-bottom:1px solid var(--zen-ink);
+      }
+      .brand{display:flex;align-items:center;gap:13px;}
+      .seal{
+        flex:none;width:40px;height:40px;background:var(--zen-seal);color:var(--zen-paper);
+        display:flex;align-items:center;justify-content:center;
+        font-size:21px;font-weight:900;border-radius:var(--zen-radius);line-height:1;
+      }
+      h1{font-size:25px;margin:0;font-weight:900;letter-spacing:.14em;line-height:1.25;}
+      .mast-sub{margin:1px 0 0;font-size:12px;color:var(--zen-ink-60);letter-spacing:.28em;}
+      .streak{text-align:right;flex:none;}
+      .streak b{display:block;font-size:27px;line-height:1.1;font-weight:900;color:var(--zen-seal);}
+      .streak span{font-size:11.5px;color:var(--zen-ink-60);letter-spacing:.18em;}
+
+      /* ---------- views ---------- */
+      .view{display:none;padding:30px 0 8px;animation:viewIn .45s ease;}
+      .view.active{display:block;}
+      @keyframes viewIn{from{opacity:0;}to{opacity:1;}}
+      .view-title{font-size:22px;font-weight:700;letter-spacing:.1em;margin:0;}
+      .view-sub{color:var(--zen-ink-60);font-size:13.5px;margin:6px 0 0;line-height:1.85;}
+      .rule{border:none;border-top:1px solid var(--zen-line);margin:22px 0;}
+
+      /* ---------- record ---------- */
+      .greet{font-size:27px;font-weight:700;letter-spacing:.06em;margin:2px 0 0;line-height:1.5;}
+      .greet-date{color:var(--zen-ink-60);font-size:13.5px;margin:6px 0 0;letter-spacing:.08em;}
+      .ask{font-size:16px;margin:30px 0 14px;font-weight:600;letter-spacing:.06em;}
+      .ask small{font-weight:400;color:var(--zen-ink-40);font-size:12.5px;margin-left:6px;letter-spacing:.04em;}
+      .mood-row{display:flex;gap:9px;}
+      .mood-btn{
+        flex:1;background:transparent;border:1px solid var(--zen-line);border-radius:var(--zen-radius);
+        padding:13px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:7px;
+        color:var(--zen-ink);transition:all .3s ease;min-height:5.2rem;
+      }
+      .mood-btn svg{width:40px;height:40px;}
+      .mood-btn .lbl{font-size:12.5px;letter-spacing:.06em;}
+      .mood-btn[aria-pressed="true"]{background:var(--zen-seal);border-color:var(--zen-seal);color:var(--zen-paper);}
+      .mood-btn[aria-pressed="true"] .lbl{font-weight:700;}
+      .tag-row{display:flex;flex-wrap:wrap;gap:9px;}
+      .tag-chip{
+        background:transparent;border:1px solid var(--zen-line);border-radius:var(--zen-radius);
+        padding:7px 16px;font-size:14px;color:var(--zen-ink-60);transition:all .3s ease;min-height:2.5rem;
+      }
+      .tag-chip[aria-pressed="true"]{border-color:var(--zen-seal);color:var(--zen-seal);font-weight:700;box-shadow:inset 0 0 0 1px var(--zen-seal);}
+      .more-toggle{
+        background:none;border:none;border-bottom:1px solid var(--zen-line);
+        padding:10px 2px;font-size:13.5px;color:var(--zen-ink-60);letter-spacing:.08em;min-height:2.5rem;
+      }
+      .more-fields{display:none;}
+      .more-fields.open{display:block;animation:viewIn .4s ease;}
+      textarea{
+        width:100%;border:1px solid var(--zen-line);border-radius:var(--zen-radius);
+        background:rgba(255,255,255,.28);padding:12px 14px;font:inherit;font-size:15px;color:var(--zen-ink);
+        resize:vertical;min-height:74px;line-height:1.8;
+      }
+      textarea:focus{outline:none;border-color:var(--zen-ink-60);background:rgba(255,255,255,.45);}
+      textarea::placeholder{color:var(--zen-ink-40);}
+      .energy-row{display:flex;gap:8px;align-items:center;}
+      .energy-btn{
+        width:44px;height:44px;border-radius:var(--zen-radius);border:1px solid var(--zen-line);
+        background:transparent;font-size:15px;color:var(--zen-ink-60);transition:all .3s ease;
+      }
+      .energy-btn[aria-pressed="true"]{background:var(--zen-ink);color:var(--zen-paper);border-color:var(--zen-ink);font-weight:700;}
+      .energy-hint{font-size:12px;color:var(--zen-ink-40);}
+      .save-btn{
+        width:100%;margin-top:30px;border:1px solid var(--zen-ink);border-radius:var(--zen-radius);
+        padding:14px;background:var(--zen-ink);color:var(--zen-paper);
+        font-size:16px;font-weight:600;letter-spacing:.3em;text-indent:.3em;transition:opacity .3s;
+      }
+      .save-btn:active{opacity:.82;}
+      .form-msg{font-size:13.5px;color:var(--zen-seal);min-height:24px;margin:8px 2px 0;}
+      .today-done{display:none;margin-top:14px;border:1px solid var(--zen-line);border-radius:var(--zen-radius);padding:11px 15px;font-size:14px;color:var(--zen-ink-60);}
+      .today-done.show{display:block;}
+      .today-done button{background:none;border:none;color:var(--zen-seal);font-weight:700;font-size:14px;text-decoration:underline;padding:2px;min-height:2rem;}
+      .care-box{display:none;margin-top:26px;border:1px solid var(--zen-line);border-radius:var(--zen-radius);padding:20px 20px 16px;position:relative;}
+      .care-box.show{display:block;animation:viewIn .6s ease;}
+      .care-box .care-seal{
+        position:absolute;top:-13px;left:16px;background:var(--zen-paper);padding:0 8px;
+        color:var(--zen-seal);font-weight:900;font-size:14px;letter-spacing:.3em;
+      }
+      .care-box p{margin:4px 0 6px;font-size:15px;line-height:2;}
+      .disclaimer{margin-top:44px;padding-top:16px;border-top:1px solid var(--zen-line-soft);font-size:12px;color:var(--zen-ink-40);line-height:1.9;}
+
+      /* ---------- track ---------- */
+      .stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--zen-line);border-bottom:1px solid var(--zen-line);margin-top:24px;}
+      .stat{padding:16px 6px 13px;text-align:center;}
+      .stat + .stat{border-left:1px solid var(--zen-line-soft);}
+      .stat b{display:block;font-size:21px;line-height:1.4;font-weight:700;}
+      .stat b.seal-num{color:var(--zen-seal);font-size:25px;}
+      .stat span{font-size:12px;color:var(--zen-ink-60);letter-spacing:.1em;}
+      .chart-box{margin-top:22px;border:1px solid var(--zen-line);border-radius:var(--zen-radius);padding:16px 8px 6px;background:rgba(255,255,255,.22);}
+      .chart-box svg{width:100%;height:auto;display:block;}
+      .chart-pt{cursor:pointer;}
+      .chart-hint{font-size:12.5px;color:var(--zen-ink-40);margin:10px 2px 0;}
+      .day-detail{display:none;margin-top:14px;border:1px solid var(--zen-line);border-radius:var(--zen-radius);padding:13px 16px;font-size:14.5px;}
+      .day-detail.show{display:block;animation:viewIn .5s ease;}
+      .day-detail .dd-head{font-weight:700;}
+      .day-detail .dd-tags{color:var(--zen-seal);font-size:13.5px;}
+      .day-detail .dd-note{color:var(--zen-ink-60);}
+      .insight{margin-top:22px;font-size:15px;line-height:2;border:1px solid var(--zen-line);border-radius:var(--zen-radius);padding:16px 18px;}
+      .insight b{color:var(--zen-seal);}
+      .ana-row{display:grid;grid-template-columns:44px 1fr 92px;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--zen-line-soft);}
+      .ana-row:last-child{border-bottom:none;}
+      .ana-tag{font-size:14.5px;font-weight:600;}
+      .ana-bar{height:3px;background:var(--zen-line-soft);overflow:hidden;}
+      .ana-bar i{display:block;height:100%;background:var(--zen-ink);transition:width .8s ease;}
+      .ana-row.low .ana-bar i{background:var(--zen-seal);}
+      .ana-num{font-size:12.5px;color:var(--zen-ink-60);text-align:right;white-space:nowrap;}
+      .ana-empty{color:var(--zen-ink-60);font-size:14px;}
+      .week-block{margin-top:28px;}
+      .week-block h3{font-size:17px;margin:0 0 6px;font-weight:700;letter-spacing:.08em;}
+      .week-block p{margin:2px 0;font-size:14.5px;color:var(--zen-ink-60);line-height:1.95;}
+      .week-block p b{color:var(--zen-ink);}
+
+      /* ---------- sound ---------- */
+      .reco-box{margin-top:24px;border:1px solid var(--zen-ink);border-radius:var(--zen-radius);padding:20px;position:relative;}
+      .reco-box .reco-seal{
+        position:absolute;top:-14px;left:16px;background:var(--zen-paper);padding:0 8px;
+        font-weight:900;font-size:14px;letter-spacing:.24em;
+      }
+      .reco-box .reco-seal em{font-style:normal;color:var(--zen-seal);}
+      .reco-box p{margin:2px 0 14px;font-size:14.5px;color:var(--zen-ink-60);line-height:1.95;}
+      .btn{
+        border-radius:var(--zen-radius);border:1px solid var(--zen-ink);background:var(--zen-ink);color:var(--zen-paper);
+        font-size:14.5px;font-weight:600;letter-spacing:.14em;padding:9px 22px;transition:opacity .3s;min-height:2.6rem;
+      }
+      .btn:active{opacity:.82;}
+      .btn.ghost{background:transparent;color:var(--zen-ink);}
+      .btn.ghost-seal{background:transparent;color:var(--zen-seal);border-color:var(--zen-seal);}
+      .preset-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px;}
+      .preset-chip{
+        background:transparent;border:1px solid var(--zen-line);border-radius:var(--zen-radius);
+        padding:8px 17px;font-size:14px;color:var(--zen-ink-60);transition:all .3s ease;min-height:2.5rem;
+      }
+      .preset-chip.active{border-color:var(--zen-seal);color:var(--zen-seal);font-weight:700;box-shadow:inset 0 0 0 1px var(--zen-seal);}
+      .mix-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:20px;border-top:1px solid var(--zen-line);}
+      @media (min-width:600px){.mix-grid{grid-template-columns:1fr 1fr;column-gap:26px;}}
+      .sound-card{padding:17px 2px 15px;border-bottom:1px solid var(--zen-line);}
+      .sound-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+      .sound-name{font-size:17px;font-weight:700;letter-spacing:.1em;}
+      .sound-name .s-no{font-size:11px;color:var(--zen-ink-40);font-weight:400;letter-spacing:.14em;margin-right:8px;}
+      .sound-card.on .sound-name{color:var(--zen-seal);}
+      .sound-desc{font-size:12.5px;color:var(--zen-ink-40);margin:3px 0 12px;line-height:1.7;}
+      .switch{
+        flex:none;width:47px;height:26px;border-radius:var(--zen-radius);border:1px solid var(--zen-ink-40);
+        background:transparent;position:relative;transition:all .35s ease;min-height:26px;padding:0;
+      }
+      .switch::after{
+        content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:1px;
+        background:var(--zen-ink-40);transition:all .35s ease;
+      }
+      .switch[aria-checked="true"]{background:var(--zen-ink);border-color:var(--zen-ink);}
+      .switch[aria-checked="true"]::after{left:24px;background:var(--zen-paper);}
+      .vol-row{display:flex;align-items:center;gap:10px;}
+      .vol-row span{font-size:11px;color:var(--zen-ink-40);flex:none;letter-spacing:.1em;}
+      input[type="range"]{-webkit-appearance:none;appearance:none;flex:1;width:100%;height:26px;background:transparent;cursor:pointer;}
+      input[type="range"]::-webkit-slider-runnable-track{height:2px;background:var(--zen-line);}
+      input[type="range"]::-webkit-slider-thumb{
+        -webkit-appearance:none;width:15px;height:15px;border-radius:1px;background:var(--zen-paper);
+        border:1.5px solid var(--zen-ink);margin-top:-6.5px;
+      }
+      input[type="range"]::-moz-range-track{height:2px;background:var(--zen-line);}
+      input[type="range"]::-moz-range-thumb{width:13px;height:13px;border-radius:1px;background:var(--zen-paper);border:1.5px solid var(--zen-ink);}
+      .sound-card.on input[type="range"]::-webkit-slider-runnable-track{background:var(--zen-ink-60);}
+      .sound-card.on input[type="range"]::-moz-range-track{background:var(--zen-ink-60);}
+      .master-block{margin-top:28px;border:1px solid var(--zen-line);border-radius:var(--zen-radius);padding:18px 18px 14px;}
+      .master-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:5px 0;}
+      .master-row .lbl{font-size:14px;font-weight:600;flex:none;letter-spacing:.08em;}
+      .master-row input[type="range"]{min-width:110px;}
+      .timer-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+      .timer-chip{
+        background:transparent;border:1px solid var(--zen-line);border-radius:var(--zen-radius);
+        color:var(--zen-ink-60);padding:6px 14px;font-size:13.5px;transition:all .3s ease;min-height:2.3rem;
+      }
+      .timer-chip.active{border-color:var(--zen-ink);color:var(--zen-paper);background:var(--zen-ink);font-weight:600;}
+      .timer-left{font-size:13px;color:var(--zen-seal);font-weight:600;}
+      .recipe-row{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;}
+      .recipe-row input[type="text"]{
+        flex:1;min-width:180px;border:1px solid var(--zen-line);border-radius:var(--zen-radius);
+        background:rgba(255,255,255,.28);padding:10px 14px;font:inherit;font-size:14.5px;color:var(--zen-ink);
+      }
+      .recipe-row input[type="text"]:focus{outline:none;border-color:var(--zen-ink-60);}
+      .recipe-list{margin-top:12px;}
+      .recipe-item{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--zen-line-soft);}
+      .recipe-item .r-name{flex:1;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+      .recipe-item .r-desc{font-size:12px;color:var(--zen-ink-40);flex:none;}
+      .recipe-item button{border:1px solid var(--zen-line);background:transparent;border-radius:var(--zen-radius);font-size:13px;padding:6px 13px;min-height:2.2rem;}
+      .recipe-item .r-apply{color:var(--zen-seal);border-color:var(--zen-seal);font-weight:600;}
+      .recipe-item .r-del{border:none;text-decoration:underline;color:var(--zen-ink-40);padding:6px 4px;}
+      .mix-msg{font-size:13.5px;color:var(--zen-seal);min-height:22px;margin-top:10px;}
+      .src-note{font-size:12px;color:var(--zen-ink-40);margin-top:26px;line-height:1.9;}
+
+      /* ---------- calm ---------- */
+      .tool{margin-top:36px;}
+      .tool:first-of-type{margin-top:26px;}
+      .tool h3{font-size:18px;margin:0;font-weight:700;letter-spacing:.08em;}
+      .tool .tool-desc{font-size:13.5px;color:var(--zen-ink-60);margin:4px 0 0;line-height:1.85;}
+      .btn-row{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap;}
+      .breath-stage{display:flex;flex-direction:column;align-items:center;padding:30px 0 2px;}
+      .breath-ring{
+        width:168px;height:168px;border-radius:50%;
+        border:1.5px solid var(--zen-ink);
+        display:flex;align-items:center;justify-content:center;
+        transform:scale(.62);will-change:transform;position:relative;
+      }
+      .breath-ring::after{content:"";position:absolute;inset:9px;border-radius:50%;border:1px solid var(--zen-line);}
+      .breath-ring span{font-weight:700;font-size:16px;letter-spacing:.14em;text-align:center;padding:0 16px;}
+      .breath-meta{display:flex;gap:26px;font-size:13px;color:var(--zen-ink-60);margin-top:20px;letter-spacing:.06em;}
+      .breath-meta b{color:var(--zen-ink);}
+      .hole-wrap{margin-top:16px;transition:opacity 1.4s ease,filter 1.4s ease,transform 1.4s ease;}
+      .hole-wrap.dissolving{opacity:0;filter:blur(7px);transform:translateY(-14px);}
+      .hole-count{font-size:13px;color:var(--zen-ink-40);margin-top:10px;text-align:center;}
+      .hole-reply{display:none;margin-top:16px;border:1px solid var(--zen-line);border-radius:var(--zen-radius);padding:14px 17px;font-size:14.5px;}
+      .hole-reply.show{display:block;animation:viewIn .6s ease;}
+      .small-list{margin-top:16px;border-top:1px solid var(--zen-line);}
+      .small-item{
+        display:flex;align-items:center;gap:13px;width:100%;text-align:left;
+        background:transparent;border:none;border-bottom:1px solid var(--zen-line-soft);
+        padding:14px 2px;font-size:15px;color:var(--zen-ink);min-height:3.4rem;transition:color .3s;
+      }
+      .small-item .box{
+        flex:none;width:21px;height:21px;border-radius:1px;border:1.5px solid var(--zen-ink-40);
+        display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--zen-paper);transition:all .3s;
+      }
+      .small-item[aria-pressed="true"]{color:var(--zen-ink-60);}
+      .small-item[aria-pressed="true"] .box{background:var(--zen-seal);border-color:var(--zen-seal);}
+      .small-feedback{margin-top:14px;font-size:14px;color:var(--zen-seal);min-height:24px;text-align:center;}
+
+      /* ---------- player bar ---------- */
+      .player{
+        position:fixed;left:0;right:0;bottom:64px;z-index:40;display:none;
+        background:var(--zen-ink);color:var(--zen-paper);
+      }
+      .player.show{display:block;}
+      .player-in{max-width:680px;margin:0 auto;padding:9px 22px;display:flex;align-items:center;gap:14px;}
+      .player .p-names{flex:1;font-size:13.5px;letter-spacing:.06em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.92;}
+      .player .p-btn{
+        flex:none;background:transparent;border:1px solid rgba(238,233,223,.5);border-radius:var(--zen-radius);
+        color:var(--zen-paper);font-size:13px;padding:6px 16px;letter-spacing:.14em;min-height:2.2rem;
+      }
+
+      /* ---------- tab bar ---------- */
+      .tabbar{
+        position:fixed;left:0;right:0;bottom:0;z-index:50;
+        background:var(--zen-paper);border-top:1px solid var(--zen-ink);
+        padding-bottom:env(safe-area-inset-bottom);
+      }
+      .tabbar-in{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);}
+      .tab-btn{
+        background:none;border:none;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;
+        color:var(--zen-ink-40);font-size:12px;letter-spacing:.3em;text-indent:.3em;min-height:3.6rem;
+      }
+      .tab-btn svg{width:22px;height:22px;}
+      .tab-btn[aria-selected="true"]{color:var(--zen-seal);font-weight:700;}
+
+      @media (prefers-reduced-motion: reduce){
+        *{transition:none !important;animation:none !important;}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="masthead">
+        <div class="brand">
+          <span class="seal" aria-hidden="true">晴</span>
+          <div>
+            <h1>心晴日记</h1>
+            <p class="mast-sub">情绪日记 · 自我关怀</p>
+          </div>
+        </div>
+        <div class="streak" aria-label="连续记录天数">
+          <b id="streakNum">0</b>
+          <span>连续记录 · 日</span>
+        </div>
+      </header>
+
+      <!-- 视图一：记录 -->
+      <section class="view active" id="view-record" aria-label="记录">
+        <p class="greet" id="greetLine">你好</p>
+        <p class="greet-date" id="todayLine"></p>
+
+        <p class="ask">此刻，心情如何？</p>
+        <div class="mood-row" id="moodRow" role="group" aria-label="选择此刻心情"></div>
+
+        <p class="ask">何事影响了心情<small>可多选，也可不选</small></p>
+        <div class="tag-row" id="tagRow"></div>
+
+        <p style="margin:24px 0 0;"><button type="button" class="more-toggle" id="moreToggle" aria-expanded="false">＋ 再记一句 · 精力（可选）</button></p>
+        <div class="more-fields" id="moreFields">
+          <p class="ask" style="margin-top:20px;">写一句日记<small>只给自己看</small></p>
+          <textarea id="noteInput" maxlength="120" placeholder="比如：下午的会开得有点久，但晚饭很好吃。"></textarea>
+          <p class="ask">现在的精力<small>1 最低，5 最满格</small></p>
+          <div class="energy-row" id="energyRow"><span class="energy-hint">没电了</span></div>
+        </div>
+
+        <button class="save-btn" id="saveBtn" type="button">存下今日</button>
+        <p class="form-msg" id="formMsg" role="alert"></p>
+        <div class="today-done" id="todayDone"></div>
+
+        <div class="care-box" id="careBox" aria-live="polite">
+          <span class="care-seal">关怀笺</span>
+          <p id="careText"></p>
+        </div>
+
+        <p class="disclaimer">心晴日记是一款情绪记录与自助放松工具，不能替代专业心理咨询；如持续情绪低落，请寻求专业帮助。记录只保存在这台设备的浏览器里。</p>
+      </section>
+
+      <!-- 视图二：轨迹 -->
+      <section class="view" id="view-track" aria-label="轨迹">
+        <h2 class="view-title">情绪轨迹</h2>
+        <p class="view-sub">近十四日的心情曲线。起伏本是常态，看见它，便是照顾自己的开始。</p>
+        <div class="stat-row">
+          <div class="stat"><b class="seal-num" id="statAvg">–</b><span>近七日平均</span></div>
+          <div class="stat"><b id="statHigh">–</b><span>最晴一日</span></div>
+          <div class="stat"><b id="statLow">–</b><span>最低一日</span></div>
+        </div>
+        <div class="chart-box" id="chartBox"></div>
+        <p class="chart-hint">点曲线上的任意一天，可回看那日的记录。</p>
+        <div class="day-detail" id="dayDetail"></div>
+
+        <hr class="rule" />
+        <h2 class="view-title">触发因素</h2>
+        <p class="view-sub">近十四日里，每个因素出现的天数与那些天的心情均分。朱红者，均分偏低，值得留意。</p>
+        <div class="insight" id="insightBox"></div>
+        <div id="anaList" style="margin-top:14px;"></div>
+
+        <div class="week-block" id="weekCard"></div>
+      </section>
+
+      <!-- 视图三：声音 -->
+      <section class="view" id="view-sound" aria-label="声音">
+        <h2 class="view-title">声音</h2>
+        <p class="view-sub">十种真实环境录音，自由叠加混音。每一路都可单独开关、单独调音量，调出只属于你的背景声。</p>
+
+        <div class="reco-box">
+          <span class="reco-seal">为你<em>调音</em></span>
+          <p id="recoReason"></p>
+          <button class="btn" id="recoPlay" type="button">播放这一组</button>
+        </div>
+
+        <div class="preset-row" id="presetRow" aria-label="一键预设组合"></div>
+
+        <div class="mix-grid" id="mixGrid"></div>
+
+        <div class="master-block">
+          <div class="master-row">
+            <button class="btn" id="masterToggle" type="button">播放</button>
+            <span class="lbl">总音量</span>
+            <input type="range" id="masterVol" min="0" max="100" value="80" aria-label="总音量" />
+          </div>
+          <div class="master-row">
+            <span class="lbl">睡眠定时</span>
+            <div class="timer-chips" id="timerChips">
+              <button type="button" class="timer-chip" data-min="15">15 分</button>
+              <button type="button" class="timer-chip" data-min="30">30 分</button>
+              <button type="button" class="timer-chip" data-min="45">45 分</button>
+              <button type="button" class="timer-chip active" data-min="0">不定时</button>
+            </div>
+            <span class="timer-left" id="timerLeft"></span>
+          </div>
+        </div>
+
+        <div class="recipe-row">
+          <input type="text" id="recipeName" maxlength="16" placeholder="给现在的组合起个名字，如：我的助眠配方" />
+          <button class="btn ghost" id="recipeSave" type="button">保存组合</button>
+        </div>
+        <p class="mix-msg" id="mixMsg" aria-live="polite"></p>
+        <div class="recipe-list" id="recipeList"></div>
+
+        <p class="src-note">声音来源：全部为真实环境录音，取自 Wikimedia Commons 的公开授权录音（海浪、篝火、雨声、猫咪呼噜等均为实地录制，非合成音效），已剪辑为可无缝循环的片段。</p>
+      </section>
+
+      <!-- 视图四：放松 -->
+      <section class="view" id="view-calm" aria-label="放松">
+        <h2 class="view-title">放松</h2>
+        <p class="view-sub">不必全做，挑一件顺手的，给自己留几分钟慢时光。</p>
+
+        <div class="tool">
+          <h3>呼吸练习 · 四四六</h3>
+          <p class="tool-desc">吸气四秒，停一停四秒，慢慢呼气六秒。跟着圆环的节奏来。</p>
+          <div class="breath-stage">
+            <div class="breath-ring" id="breathCircle"><span id="breathPhase">准备好了吗</span></div>
+            <div class="breath-meta"><span>已完成 <b id="breathCycles">0</b> 轮</span><span>用时 <b id="breathTime">0:00</b></span></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="breathToggle" type="button">开始呼吸</button>
+            <button class="btn ghost" id="breathReset" type="button">重置</button>
+          </div>
+        </div>
+
+        <hr class="rule" />
+        <div class="tool">
+          <h3>写下来，放下它</h3>
+          <p class="tool-desc">把堵在心里的那句话写给树洞。点「放下」之后，它会被封存起来，不留痕迹。</p>
+          <div class="hole-wrap" id="holeWrap">
+            <textarea id="holeInput" maxlength="300" placeholder="想说什么都可以，不用组织语言，也不用写得体面……" style="min-height:96px;"></textarea>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="holeBtn" type="button">放下它</button>
+          </div>
+          <p class="hole-count" id="holeCount"></p>
+          <div class="hole-reply" id="holeReply" aria-live="polite"></div>
+        </div>
+
+        <hr class="rule" />
+        <div class="tool">
+          <h3>今日一件小事</h3>
+          <p class="tool-desc">都是小到不能再小的事。完成一件，点一下，给自己留一个记号。</p>
+          <div class="small-list" id="smallGrid"></div>
+          <p class="small-feedback" id="smallFeedback" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 迷你播放条 -->
+    <div class="player" id="playerBar" role="region" aria-label="正在播放">
+      <div class="player-in">
+        <span class="p-names" id="playerNames"></span>
+        <button type="button" class="p-btn" id="playerToggle">暂停</button>
+        <button type="button" class="p-btn" id="playerGo">调音</button>
+      </div>
+    </div>
+
+    <!-- 底部标签栏 -->
+    <nav class="tabbar" aria-label="主导航">
+      <div class="tabbar-in">
+        <button type="button" class="tab-btn" data-view="record" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          记录
+        </button>
+        <button type="button" class="tab-btn" data-view="track" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M6 15l4-5 3.5 3L18 7"/></svg>
+          轨迹
+        </button>
+        <button type="button" class="tab-btn" data-view="sound" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+          声音
+        </button>
+        <button type="button" class="tab-btn" data-view="calm" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5c-4.2 0-7.3-2.4-8.5-6 2.8-.1 5.6.9 8.5 3 2.9-2.1 5.7-3.1 8.5-3-1.2 3.6-4.3 6-8.5 6Z"/><path d="M12 17.5c-1.7-1.8-2.5-4-2.5-6.7 1 .7 1.9 1.7 2.5 3 .6-1.3 1.5-2.3 2.5-3 0 2.7-.8 4.9-2.5 6.7Z"/></svg>
+          放松
+        </button>
+      </div>
+    </nav>
+
+    <script>
+    (function(){
+      "use strict";
+
+      /* ================= 标签切换 ================= */
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      function showView(name){
+        tabBtns.forEach(function(b){ b.setAttribute("aria-selected", b.getAttribute("data-view")===name ? "true" : "false"); });
+        document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-" + name); });
+        window.scrollTo(0, 0);
+      }
+      tabBtns.forEach(function(b){
+        b.addEventListener("click", function(){ showView(b.getAttribute("data-view")); });
+      });
+
+      /* ================= 数据 ================= */
+      var LS_KEY = "xinqing_entries_v1";
+      var MOODS = [
+        {v:1, label:"很低落"},
+        {v:2, label:"有点低落"},
+        {v:3, label:"平平"},
+        {v:4, label:"不错"},
+        {v:5, label:"很好"}
+      ];
+      var TAGS = ["学业","工作","社交","睡眠","身体","天气","家人","经济","其他"];
+
+      function pad(n){ return (n<10?"0":"")+n; }
+      function fmtDate(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+      function todayStr(){ return fmtDate(new Date()); }
+      function addDays(dateStr, delta){
+        var p = dateStr.split("-");
+        var d = new Date(+p[0], +p[1]-1, +p[2]);
+        d.setDate(d.getDate()+delta);
+        return fmtDate(d);
+      }
+      function prettyDate(dateStr){
+        var p = dateStr.split("-");
+        var d = new Date(+p[0], +p[1]-1, +p[2]);
+        var wk = ["周日","周一","周二","周三","周四","周五","周六"][d.getDay()];
+        return (+p[1])+"月"+(+p[2])+"日 "+wk;
+      }
+      function esc(s){ return String(s).replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+      function moodLabel(v){ return MOODS[v-1] ? MOODS[v-1].label : ""; }
+
+      var SEED = [
+        {off:-13, mood:3, tags:["工作"],            energy:3, note:"项目评审过了，心里踏实了一点。"},
+        {off:-12, mood:2, tags:["睡眠","工作"],     energy:2, note:"昨晚没睡好，一整天都昏昏沉沉的。"},
+        {off:-11, mood:4, tags:["社交"],            energy:4, note:"和朋友吃了顿火锅，聊了很多近况。"},
+        {off:-10, mood:3, tags:["天气"],            energy:3, note:"下了一天雨，窝在宿舍看书。"},
+        {off:-9,  mood:2, tags:["学业","睡眠"],     energy:2, note:"作业堆在一起，有点喘不过气。"},
+        {off:-8,  mood:3, tags:["身体"],            energy:3, note:"去跑了两圈，出汗之后好多了。"},
+        {off:-7,  mood:4, tags:["家人"],            energy:4, note:"跟妈妈视频了半小时，被夸了，开心。"},
+        {off:-6,  mood:2, tags:["睡眠"],            energy:1, note:"凌晨三点才睡着，白天整个人是飘的。"},
+        {off:-5,  mood:3, tags:["经济"],            energy:3, note:"算了算这个月的花销，还在可控范围。"},
+        {off:-4,  mood:4, tags:["社交","天气"],     energy:4, note:"天晴了，和室友去湖边走了走。"},
+        {off:-3,  mood:3, tags:["工作"],            energy:3, note:"平平无奇的一天，但午饭的面很好吃。"},
+        {off:-2,  mood:2, tags:["学业"],            energy:2, note:"小组作业进度落后，心里有点慌。"},
+        {off:-1,  mood:3, tags:["睡眠","身体"],     energy:3, note:"睡了个午觉，醒来感觉回血了。"}
+      ];
+
+      function loadEntries(){
+        var raw = null;
+        try { raw = localStorage.getItem(LS_KEY); } catch(e){}
+        if (raw){
+          try {
+            var arr = JSON.parse(raw);
+            if (Array.isArray(arr) && arr.length) return arr;
+          } catch(e){}
+        }
+        var t = todayStr();
+        var seeded = SEED.map(function(s){
+          return { date: addDays(t, s.off), mood: s.mood, tags: s.tags.slice(), energy: s.energy, note: s.note, seed: true };
+        });
+        saveEntries(seeded);
+        return seeded;
+      }
+      function saveEntries(arr){
+        try { localStorage.setItem(LS_KEY, JSON.stringify(arr)); } catch(e){}
+      }
+      var entries = loadEntries();
+
+      function entryOn(dateStr){
+        for (var i=0;i<entries.length;i++) if (entries[i].date===dateStr) return entries[i];
+        return null;
+      }
+      function last14(){
+        var t = todayStr(), out = [];
+        for (var i=13;i>=0;i--){
+          var ds = addDays(t, -i);
+          out.push({ date: ds, entry: entryOn(ds) });
+        }
+        return out;
+      }
+      function latestEntry(){
+        var sorted = entries.slice().sort(function(a,b){ return a.date<b.date?-1:1; });
+        return sorted.length ? sorted[sorted.length-1] : null;
+      }
+      function calcStreak(){
+        var s = 0, cursor = todayStr();
+        if (!entryOn(cursor)) cursor = addDays(cursor, -1);
+        while (entryOn(cursor)){ s++; cursor = addDays(cursor, -1); }
+        return s;
+      }
+
+      /* ================= 顶部与问候 ================= */
+      function renderHead(){
+        var h = new Date().getHours();
+        var g = h < 6 ? "夜深了" : h < 11 ? "早上好" : h < 14 ? "中午好" : h < 18 ? "下午好" : "晚上好";
+        document.getElementById("greetLine").textContent = g + "，今天过得怎么样？";
+        document.getElementById("todayLine").textContent =
+          prettyDate(todayStr()) + " · " + (entryOn(todayStr()) ? "今日已记，随时可以修改。" : "花半分钟，记下此刻的你。");
+        document.getElementById("streakNum").textContent = calcStreak();
+      }
+
+      /* ================= 记录表单 ================= */
+      var selMood = 0, selTags = {}, selEnergy = 0;
+
+      function faceSVG(v){
+        var mouth = {
+          1:'<path d="M14.5 33 Q20 27.5 25.5 33" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+          2:'<path d="M15 32.5 Q20 29 25 32.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+          3:'<path d="M15.5 31.5 H24.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+          4:'<path d="M15 29.5 Q20 34.5 25 29.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+          5:'<path d="M14 28.5 Q20 36 26 28.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'
+        }[v];
+        var eyes = v === 5
+          ? '<path d="M12.8 20.5 Q14.8 18.3 16.8 20.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M23.2 20.5 Q25.2 18.3 27.2 20.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'
+          : '<circle cx="14.8" cy="20" r="1.7" fill="currentColor"/><circle cx="25.2" cy="20" r="1.7" fill="currentColor"/>';
+        return '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16.5" fill="none" stroke="currentColor" stroke-width="1.5"/>' + eyes + mouth + '</svg>';
+      }
+
+      var moodRow = document.getElementById("moodRow");
+      MOODS.forEach(function(m){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "mood-btn"; b.setAttribute("aria-pressed","false");
+        b.setAttribute("aria-label", m.label);
+        b.innerHTML = faceSVG(m.v) + '<span class="lbl">' + m.label + '</span>';
+        b.addEventListener("click", function(){
+          selMood = m.v;
+          moodRow.querySelectorAll(".mood-btn").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+          b.setAttribute("aria-pressed","true");
+          document.getElementById("formMsg").textContent = "";
+        });
+        moodRow.appendChild(b);
+      });
+
+      var tagRow = document.getElementById("tagRow");
+      TAGS.forEach(function(t){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "tag-chip"; b.setAttribute("aria-pressed","false");
+        b.textContent = t;
+        b.addEventListener("click", function(){
+          if (selTags[t]){ delete selTags[t]; b.setAttribute("aria-pressed","false"); }
+          else { selTags[t] = true; b.setAttribute("aria-pressed","true"); }
+        });
+        tagRow.appendChild(b);
+      });
+
+      var energyRow = document.getElementById("energyRow");
+      for (var ei=1; ei<=5; ei++){
+        (function(v){
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "energy-btn"; b.setAttribute("aria-pressed","false");
+          b.textContent = v;
+          b.setAttribute("aria-label","精力 "+v+" 分");
+          b.addEventListener("click", function(){
+            selEnergy = (selEnergy===v) ? 0 : v;
+            energyRow.querySelectorAll(".energy-btn").forEach(function(x,i){
+              x.setAttribute("aria-pressed", (i+1)===selEnergy ? "true":"false");
+            });
+          });
+          energyRow.appendChild(b);
+        })(ei);
+      }
+      var eHint = document.createElement("span");
+      eHint.className = "energy-hint"; eHint.textContent = "满格";
+      energyRow.appendChild(eHint);
+
+      document.getElementById("moreToggle").addEventListener("click", function(){
+        var f = document.getElementById("moreFields");
+        var open = f.classList.toggle("open");
+        this.setAttribute("aria-expanded", open ? "true" : "false");
+        this.textContent = open ? "－ 收起" : "＋ 再记一句 · 精力（可选）";
+      });
+
+      function fillFormFrom(entry){
+        if (!entry) return;
+        selMood = entry.mood; selEnergy = entry.energy || 0; selTags = {};
+        (entry.tags||[]).forEach(function(t){ selTags[t]=true; });
+        moodRow.querySelectorAll(".mood-btn").forEach(function(x,i){
+          x.setAttribute("aria-pressed", (i+1)===selMood ? "true":"false");
+        });
+        tagRow.querySelectorAll(".tag-chip").forEach(function(x){
+          x.setAttribute("aria-pressed", selTags[x.textContent] ? "true":"false");
+        });
+        energyRow.querySelectorAll(".energy-btn").forEach(function(x,i){
+          x.setAttribute("aria-pressed", (i+1)===selEnergy ? "true":"false");
+        });
+        document.getElementById("noteInput").value = entry.note || "";
+        if (entry.note || entry.energy){
+          var f = document.getElementById("moreFields");
+          if (!f.classList.contains("open")){
+            f.classList.add("open");
+            var t = document.getElementById("moreToggle");
+            t.setAttribute("aria-expanded","true"); t.textContent = "－ 收起";
+          }
+        }
+      }
+
+      function renderTodayDone(){
+        var e = entryOn(todayStr());
+        var box = document.getElementById("todayDone");
+        if (e){
+          box.className = "today-done show";
+          box.innerHTML = "今日已记：" + moodLabel(e.mood) + "（" + e.mood + " 分）" +
+            (e.tags && e.tags.length ? " · " + e.tags.join("、") : "") +
+            ' <button type="button" id="editToday">修改</button>';
+          document.getElementById("editToday").addEventListener("click", function(){
+            fillFormFrom(e);
+            window.scrollTo({top:0, behavior:"smooth"});
+          });
+        } else {
+          box.className = "today-done"; box.innerHTML = "";
+        }
+      }
+
+      function careSuggestion(entry){
+        var tags = entry.tags || [];
+        if (entry.mood <= 2){
+          if (tags.indexOf("睡眠")>=0) return "最近的低落好像和没睡好连在一起。今晚试着提前半小时放下手机，给自己留一段慢慢入睡的时间——好好睡一觉，本身就是很实在的照顾。";
+          if (tags.indexOf("学业")>=0 || tags.indexOf("工作")>=0) return "任务压着的时候，人很容易先责怪自己。先把手头的事拆成最小的一步，只做那一步就好，剩下的明天再说。你已经很努力了。";
+          if (tags.indexOf("社交")>=0) return "和人相处累的时候，独处一会儿不是逃避，是充电。今晚可以拒绝一个不想去的局，窝着听听声音、发发呆，没关系的。";
+          if (tags.indexOf("身体")>=0) return "身体不舒服时心情跟着低，是很自然的。今天就别硬撑了：喝杯热水，早点休息，能躺平的时候就躺平。";
+          return "今天有点难熬，先抱抱自己。可以去「声音」里给自己调一段喜欢的环境声，陪自己待一会儿。";
+        }
+        if (entry.mood === 3){
+          if (tags.indexOf("睡眠")>=0) return "平平的一天里，睡眠还是个小信号。今晚试试开着雨声入睡——「声音」里有为你调好的助眠组合，明天的你会感谢今晚的你。";
+          return "平平淡淡也是稳稳的一天。可以去「放松」里挑一件小事做掉，给今天添一点小小的完成感。";
+        }
+        if (tags.indexOf("社交")>=0 || tags.indexOf("家人")>=0) return "今天的好心情好像和身边的人有关。可以把这份开心记下来，或者顺手给对方发一句谢谢——好的连接，值得被留住。";
+        if (tags.indexOf("天气")>=0) return "好天气配好心情，太合适了。趁着这股劲儿，把一直想做的小事做掉一件吧，比如整理桌面、出门晒晒太阳。";
+        return "今天状态不错！可以把这份好心情存个档：想想是哪件事让你开心，之后心情低的时候，回来看看这一天。";
+      }
+
+      document.getElementById("saveBtn").addEventListener("click", function(){
+        var msg = document.getElementById("formMsg");
+        if (!selMood){ msg.textContent = "先选一个最接近此刻的心情吧，不用想太久。"; return; }
+        msg.textContent = "";
+        var entry = {
+          date: todayStr(),
+          mood: selMood,
+          tags: Object.keys(selTags),
+          energy: selEnergy,
+          note: document.getElementById("noteInput").value.trim()
+        };
+        var idx = -1;
+        for (var i=0;i<entries.length;i++) if (entries[i].date===entry.date) idx = i;
+        if (idx>=0) entries[idx] = entry; else entries.push(entry);
+        saveEntries(entries);
+
+        var care = document.getElementById("careBox");
+        document.getElementById("careText").textContent = careSuggestion(entry);
+        care.className = "care-box show";
+        renderAll();
+        care.scrollIntoView({behavior:"smooth", block:"center"});
+      });
+
+      /* ================= 情绪轨迹 ================= */
+      function smoothPath(pts){
+        if (pts.length<2) return "";
+        var d = "M"+pts[0].x.toFixed(1)+","+pts[0].y.toFixed(1);
+        for (var i=0;i<pts.length-1;i++){
+          var p0 = pts[Math.max(i-1,0)], p1 = pts[i], p2 = pts[i+1], p3 = pts[Math.min(i+2,pts.length-1)];
+          var c1x = p1.x + (p2.x-p0.x)/6, c1y = p1.y + (p2.y-p0.y)/6;
+          var c2x = p2.x - (p3.x-p1.x)/6, c2y = p2.y - (p3.y-p1.y)/6;
+          d += "C"+c1x.toFixed(1)+","+c1y.toFixed(1)+" "+c2x.toFixed(1)+","+c2y.toFixed(1)+" "+p2.x.toFixed(1)+","+p2.y.toFixed(1);
+        }
+        return d;
+      }
+      function renderChart(){
+        var days = last14();
+        var last7 = days.slice(7).filter(function(d){ return d.entry; });
+        var avg = last7.length ? (last7.reduce(function(s,d){ return s+d.entry.mood; },0)/last7.length) : null;
+        document.getElementById("statAvg").textContent = avg===null ? "–" : avg.toFixed(1);
+        var withE = days.filter(function(d){ return d.entry; });
+        if (withE.length){
+          var hi = withE[0], lo = withE[0];
+          withE.forEach(function(d){
+            if (d.entry.mood > hi.entry.mood) hi = d;
+            if (d.entry.mood < lo.entry.mood) lo = d;
+          });
+          document.getElementById("statHigh").textContent = prettyDate(hi.date).split(" ")[0] + " · " + hi.entry.mood + "分";
+          document.getElementById("statLow").textContent  = prettyDate(lo.date).split(" ")[0] + " · " + lo.entry.mood + "分";
+        }
+
+        var W=660, H=250, PL=30, PR=16, PT=22, PB=38;
+        var iw = W-PL-PR, ih = H-PT-PB;
+        function X(i){ return PL + iw*(i/(days.length-1)); }
+        function Y(v){ return PT + ih*(1-(v-1)/4); }
+        var svg = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="近14天心情曲线图">';
+        [1,3,5].forEach(function(g){
+          svg += '<line x1="'+PL+'" y1="'+Y(g)+'" x2="'+(W-PR)+'" y2="'+Y(g)+'" stroke="rgba(37,40,34,.10)" stroke-width="1"/>';
+          svg += '<text x="'+(PL-8)+'" y="'+(Y(g)+4)+'" font-size="11" fill="rgba(37,40,34,.38)" text-anchor="end" font-family="inherit">'+g+'</text>';
+        });
+        var pts = [];
+        days.forEach(function(d,i){ if (d.entry) pts.push({x:X(i), y:Y(d.entry.mood)}); });
+        if (pts.length>1){
+          var area = smoothPath(pts) + "L"+pts[pts.length-1].x.toFixed(1)+","+(H-PB)+" L"+pts[0].x.toFixed(1)+","+(H-PB)+" Z";
+          svg += '<path d="'+area+'" fill="rgba(37,40,34,.05)"/>';
+          svg += '<path d="'+smoothPath(pts)+'" fill="none" stroke="#252822" stroke-width="2.2" stroke-linecap="round"/>';
+        }
+        days.forEach(function(d,i){
+          var isToday = d.date===todayStr();
+          if (d.entry){
+            svg += '<g class="chart-pt" data-date="'+d.date+'" tabindex="0" role="button" aria-label="'+prettyDate(d.date)+' 心情'+d.entry.mood+'分">'
+                 + '<circle cx="'+X(i)+'" cy="'+Y(d.entry.mood)+'" r="16" fill="transparent"/>'
+                 + '<circle cx="'+X(i)+'" cy="'+Y(d.entry.mood)+'" r="'+(isToday?6.5:4.8)+'" fill="'+(isToday?"#8B3A2F":"#EEE9DF")+'" stroke="'+(isToday?"#8B3A2F":"#252822")+'" stroke-width="2"/>'
+                 + '</g>';
+          } else {
+            svg += '<circle cx="'+X(i)+'" cy="'+Y(3)+'" r="3.2" fill="none" stroke="rgba(37,40,34,.28)" stroke-dasharray="2 3"/>';
+          }
+          if (i%2===0 || isToday){
+            var p = d.date.split("-");
+            svg += '<text x="'+X(i)+'" y="'+(H-14)+'" font-size="11" fill="'+(isToday?"#8B3A2F":"rgba(37,40,34,.42)")+'" font-weight="'+(isToday?"700":"400")+'" text-anchor="middle" font-family="inherit">'+(+p[1])+"/"+(+p[2])+'</text>';
+          }
+        });
+        svg += "</svg>";
+        document.getElementById("chartBox").innerHTML = svg;
+        document.getElementById("chartBox").querySelectorAll(".chart-pt").forEach(function(el){
+          function show(){ showDayDetail(el.getAttribute("data-date")); }
+          el.addEventListener("click", show);
+          el.addEventListener("keydown", function(ev){ if (ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); show(); } });
+        });
+      }
+
+      function showDayDetail(dateStr){
+        var e = entryOn(dateStr);
+        var box = document.getElementById("dayDetail");
+        if (!e){ box.className="day-detail"; box.innerHTML=""; return; }
+        box.className = "day-detail show";
+        box.innerHTML =
+          '<div class="dd-head">' + prettyDate(dateStr) + (dateStr===todayStr() ? "（今天）" : "") + " · " + moodLabel(e.mood) + "（" + e.mood + " 分）" + (e.energy ? " · 精力 " + e.energy + " 分" : "") + "</div>" +
+          (e.tags && e.tags.length ? '<div class="dd-tags">影响因素：' + e.tags.join("、") + "</div>" : "") +
+          (e.note ? '<div class="dd-note">“' + esc(e.note) + '”</div>' : '<div class="dd-note">那天没有写日记。</div>');
+      }
+
+      /* ================= 触发因素分析 + 本周小结 ================= */
+      function renderAnalysis(){
+        var days = last14().filter(function(d){ return d.entry; });
+        var stats = {};
+        TAGS.forEach(function(t){ stats[t] = {count:0, sum:0}; });
+        days.forEach(function(d){
+          (d.entry.tags||[]).forEach(function(t){
+            if (stats[t]){ stats[t].count++; stats[t].sum += d.entry.mood; }
+          });
+        });
+        var rows = TAGS.map(function(t){
+          return { tag:t, count:stats[t].count, avg: stats[t].count ? stats[t].sum/stats[t].count : null };
+        }).filter(function(r){ return r.count>0; })
+          .sort(function(a,b){ return b.count-a.count || (a.avg-b.avg); });
+
+        var insight = document.getElementById("insightBox");
+        var list = document.getElementById("anaList");
+        if (!rows.length){
+          insight.innerHTML = "还没有带标签的记录。记心情时顺手点一两个因素，过几天这里就会长出属于你的规律。";
+          list.innerHTML = '<p class="ana-empty">暂无数据</p>';
+        } else {
+          var cand = rows.filter(function(r){ return r.count>=2; })
+                         .sort(function(a,b){ return a.avg-b.avg; });
+          if (cand.length){
+            var c = cand[0];
+            if (c.avg <= 3){
+              insight.innerHTML = "过去两周，<b>『" + c.tag + "』</b>出现的 <b>" + c.count + "</b> 天里，平均心情只有 <b>" + c.avg.toFixed(1) + " 分</b>，是所有因素里最低的。下次它再出现时，可以提前给自己留一点缓冲——早点休息、少排一件事，都算数。";
+            } else {
+              insight.innerHTML = "过去两周，<b>『" + c.tag + "』</b>出现的 <b>" + c.count + "</b> 天里，平均心情是 <b>" + c.avg.toFixed(1) + " 分</b>。整体来看，你的情绪还算平稳，继续保持现在的节奏就好。";
+            }
+          } else {
+            var top = rows[0];
+            insight.innerHTML = "最近最常出现的因素是<b>『" + top.tag + "』</b>（" + top.count + " 天）。再多记录几天，这里会给出更准确的洞察。";
+          }
+          var maxCount = Math.max.apply(null, rows.map(function(r){ return r.count; }));
+          list.innerHTML = rows.map(function(r){
+            var low = r.avg!==null && r.avg < 2.8;
+            return '<div class="ana-row'+(low?" low":"")+'">'
+              + '<span class="ana-tag">' + r.tag + '</span>'
+              + '<span class="ana-bar"><i style="width:' + Math.round(r.count/maxCount*100) + '%"></i></span>'
+              + '<span class="ana-num">' + r.count + ' 天 · 均 ' + r.avg.toFixed(1) + ' 分</span>'
+              + '</div>';
+          }).join("");
+        }
+
+        var week = last14().slice(7).filter(function(d){ return d.entry; });
+        var wc = document.getElementById("weekCard");
+        if (!week.length){
+          wc.innerHTML = "<h3>本周小结</h3><p>这一周还没有记录。从今天开始，慢慢攒属于你的小结吧。</p>";
+          return;
+        }
+        var wAvg = week.reduce(function(s,d){ return s+d.entry.mood; },0)/week.length;
+        var wTags = {};
+        week.forEach(function(d){ (d.entry.tags||[]).forEach(function(t){ wTags[t]=(wTags[t]||0)+1; }); });
+        var wTop = null, wTopN = 0;
+        Object.keys(wTags).forEach(function(t){ if (wTags[t]>wTopN){ wTopN=wTags[t]; wTop=t; } });
+        var moodWord = wAvg>=4 ? "整体是明亮的" : (wAvg>=3 ? "整体平稳，偶有起伏" : "整体有点低，辛苦你了");
+        wc.innerHTML = "<h3>本周小结</h3>"
+          + "<p>本周平均心情 <b>" + wAvg.toFixed(1) + " 分</b>，" + moodWord + "。</p>"
+          + "<p>" + (wTop ? "最常出现的触发因素是 <b>『" + wTop + "』</b>（" + wTopN + " 天），可以多留意它出现时的自己。" : "这一周没有标记触发因素，下次记录时顺手点一个，规律会更清楚。") + "</p>"
+          + "<p>本周共记录 <b>" + week.length + " 天</b>。" + (week.length>=5 ? "记录得很勤，这份坚持本身就很了不起。" : "每一次记录都算数，谢谢你愿意停下来看看自己。") + "</p>";
+      }
+
+      /* ================= 呼吸练习 4-4-6 ================= */
+      var breath = { running:false, phase:"idle", t:0, cycles:0, elapsed:0, lastTs:0, raf:0 };
+      var PHASES = [
+        {key:"in",   label:"吸气", dur:4000, from:0.62, to:1.0},
+        {key:"hold", label:"停一停", dur:4000, from:1.0, to:1.0},
+        {key:"out",  label:"呼气", dur:6000, from:1.0, to:0.62}
+      ];
+      function fmtClock(sec){ return Math.floor(sec/60)+":"+pad(sec%60); }
+      function breathRender(){
+        var circle = document.getElementById("breathCircle");
+        var phaseEl = document.getElementById("breathPhase");
+        if (breath.phase==="idle"){
+          circle.style.transform = "scale(0.62)";
+          phaseEl.textContent = "准备好了吗";
+        } else {
+          var p = PHASES[breath.phase];
+          var ratio = Math.min(breath.t / p.dur, 1);
+          var scale = p.from + (p.to - p.from) * ratio;
+          circle.style.transform = "scale(" + scale.toFixed(3) + ")";
+          phaseEl.textContent = p.label + " · " + Math.ceil((p.dur - breath.t)/1000);
+        }
+        document.getElementById("breathCycles").textContent = breath.cycles;
+        document.getElementById("breathTime").textContent = fmtClock(Math.floor(breath.elapsed/1000));
+      }
+      function breathLoop(ts){
+        if (!breath.running) return;
+        if (!breath.lastTs) breath.lastTs = ts;
+        var dt = ts - breath.lastTs;
+        breath.lastTs = ts;
+        breath.t += dt; breath.elapsed += dt;
+        var p = PHASES[breath.phase];
+        if (breath.t >= p.dur){
+          breath.t = 0;
+          breath.phase = (breath.phase + 1) % 3;
+          if (breath.phase === 0) breath.cycles++;
+        }
+        breathRender();
+        breath.raf = requestAnimationFrame(breathLoop);
+      }
+      document.getElementById("breathToggle").addEventListener("click", function(){
+        if (breath.running){
+          breath.running = false;
+          cancelAnimationFrame(breath.raf);
+          this.textContent = "继续呼吸";
+        } else {
+          if (breath.phase==="idle"){ breath.phase = 0; breath.t = 0; }
+          breath.running = true; breath.lastTs = 0;
+          this.textContent = "暂停";
+          breath.raf = requestAnimationFrame(breathLoop);
+        }
+        breathRender();
+      });
+      document.getElementById("breathReset").addEventListener("click", function(){
+        breath.running = false; cancelAnimationFrame(breath.raf);
+        breath.phase = "idle"; breath.t = 0; breath.cycles = 0; breath.elapsed = 0;
+        document.getElementById("breathToggle").textContent = "开始呼吸";
+        breathRender();
+      });
+
+      /* ================= 树洞 ================= */
+      var HOLE_KEY = "xinqing_hole_count";
+      var holeCount = 0;
+      try { holeCount = parseInt(localStorage.getItem(HOLE_KEY) || "0", 10) || 0; } catch(e){}
+      var HOLE_REPLIES = [
+        "收到了，已经替你封存好。它不用再占着你的心了，剩下的时间，还给你自己。",
+        "这句话留在这里就好，你不用再反复想它。去喝口水，看看窗外吧。",
+        "说出来本身就是一种松绑。它已经放下了，你也可以轻轻往前走一步。",
+        "树洞都记下了——啊不，它已经随风散了。这一页翻过去了，你做得很好。"
+      ];
+      function renderHoleCount(){
+        document.getElementById("holeCount").textContent =
+          holeCount>0 ? "你已经在这里轻轻放下了 " + holeCount + " 件心事。" : "";
+      }
+      renderHoleCount();
+      document.getElementById("holeBtn").addEventListener("click", function(){
+        var input = document.getElementById("holeInput");
+        var wrap = document.getElementById("holeWrap");
+        var reply = document.getElementById("holeReply");
+        if (!input.value.trim()){
+          reply.className = "hole-reply show";
+          reply.textContent = "还没写也没关系。有时候只是打开树洞坐一会儿，也是一种放下。";
+          return;
+        }
+        reply.className = "hole-reply";
+        wrap.classList.add("dissolving");
+        setTimeout(function(){
+          input.value = "";
+          wrap.classList.remove("dissolving");
+          holeCount++;
+          try { localStorage.setItem(HOLE_KEY, String(holeCount)); } catch(e){}
+          renderHoleCount();
+          reply.textContent = HOLE_REPLIES[Math.floor(Math.random()*HOLE_REPLIES.length)];
+          reply.className = "hole-reply show";
+        }, 1500);
+      });
+
+      /* ================= 今日一件小事 ================= */
+      var SMALL_KEY = "xinqing_small_v1";
+      var SMALL_THINGS = [
+        {id:"water",  text:"喝一杯水"},
+        {id:"window", text:"开窗站一分钟，看看天"},
+        {id:"friend", text:"给朋友发一条消息"},
+        {id:"stretch",text:"伸个懒腰，活动一下肩颈"},
+        {id:"sun",    text:"出门晒三分钟太阳"},
+        {id:"desk",   text:"把桌面收拾出一小块空地"}
+      ];
+      var SMALL_CHEERS = [
+        "第一件小事完成啦，今天的你已经在照顾自己了。",
+        "两件了！小事攒起来，就是大大的底气。",
+        "三件达成，过半啦——剩下的随缘，不用勉强。",
+        "又一件。今天的你，比想象中更有行动力。",
+        "五件了，只差最后一件，顺其自然就好。",
+        "全部完成。六件小事都做好了，今天值得被夸一夸。"
+      ];
+      function loadSmall(){
+        try {
+          var raw = JSON.parse(localStorage.getItem(SMALL_KEY) || "null");
+          if (raw && raw.date === todayStr() && Array.isArray(raw.done)) return raw.done;
+        } catch(e){}
+        return [];
+      }
+      function saveSmall(done){
+        try { localStorage.setItem(SMALL_KEY, JSON.stringify({date: todayStr(), done: done})); } catch(e){}
+      }
+      var smallDone = loadSmall();
+      var smallGrid = document.getElementById("smallGrid");
+      function renderSmall(){
+        smallGrid.innerHTML = "";
+        SMALL_THINGS.forEach(function(s){
+          var done = smallDone.indexOf(s.id)>=0;
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "small-item";
+          b.setAttribute("aria-pressed", done ? "true" : "false");
+          b.innerHTML = '<span class="box">' + (done ? "✓" : "") + '</span><span>' + s.text + '</span>';
+          b.addEventListener("click", function(){
+            var i = smallDone.indexOf(s.id);
+            if (i>=0) smallDone.splice(i,1); else smallDone.push(s.id);
+            saveSmall(smallDone);
+            renderSmall();
+          });
+          smallGrid.appendChild(b);
+        });
+        var fb = document.getElementById("smallFeedback");
+        if (smallDone.length===0) fb.textContent = "今天还没有完成的小事，挑一件最顺手的开始吧。";
+        else fb.textContent = SMALL_CHEERS[Math.min(smallDone.length, SMALL_CHEERS.length)-1] + "（已完成 " + smallDone.length + " / " + SMALL_THINGS.length + "）";
+      }
+      renderSmall();
+
+      /* ================= 混音台（真实录音） ================= */
+      var AUDIO_SRC = {
+        waves:     "https://upload.wikimedia.org/wikipedia/commons/f/f1/Oceanwavescrushing.ogg",
+        fire:      "https://upload.wikimedia.org/wikipedia/commons/b/b1/Campfire_sound_ambience.ogg",
+        rain:      "https://upload.wikimedia.org/wikipedia/commons/0/0e/Rain_%281%29.ogg",
+        drips:     "https://upload.wikimedia.org/wikipedia/commons/1/1c/Water_drops_dripping.ogg",
+        writing:   "https://upload.wikimedia.org/wikipedia/commons/9/9f/Pencil_scratchings.ogg",
+        classroom: "https://upload.wikimedia.org/wikipedia/commons/d/df/High_school_cafeteria.ogg",
+        purr:      "https://upload.wikimedia.org/wikipedia/commons/c/c8/Cat_purring.ogg",
+        wind:      "https://upload.wikimedia.org/wikipedia/commons/f/f3/Wind_in_Swedish_pine_forest_at_25_mps.ogg",
+        keyboard:  "https://upload.wikimedia.org/wikipedia/commons/2/27/Typing_on_Keychron_V1_Ultra_%28Red_Linear_Switch%29.wav",
+        crickets:  "https://upload.wikimedia.org/wikipedia/commons/3/39/Ringing_cricket_winding_down.ogg"
+      };
+      var SOUNDS = [
+        {key:"waves",     no:"其一", name:"海浪",     desc:"真实海浪录音，海水一下一下拍上岸。"},
+        {key:"fire",      no:"其二", name:"篝火",     desc:"木柴燃烧的噼啪声，暖暖的。"},
+        {key:"rain",      no:"其三", name:"雨声",     desc:"均匀绵密的落雨，裹住整个房间。"},
+        {key:"drips",     no:"其四", name:"屋檐滴水", desc:"雨滴落在屋檐上，哒、哒，间歇的滴答。"},
+        {key:"writing",   no:"其五", name:"写字声",   desc:"笔尖在纸上沙沙地走，自习室的味道。"},
+        {key:"classroom", no:"其六", name:"课堂人声", desc:"教室里的低低人声氛围，回到学生时代。"},
+        {key:"purr",      no:"其七", name:"猫咪呼噜", desc:"真实的猫呼噜录音，低频有节奏。"},
+        {key:"wind",      no:"其八", name:"林间风",   desc:"风穿过松林的声响，缓慢起伏。"},
+        {key:"keyboard",  no:"其九", name:"键盘敲击", desc:"机械键盘的间歇敲击，专注的白噪音。"},
+        {key:"crickets",  no:"其十", name:"夏夜虫鸣", desc:"蛐蛐的间歇鸣叫，夏天的夜晚。"}
+      ];
+      var channels = {};
+      var masterOn = false, masterVol = 0.8, fadeFactor = 1;
+      SOUNDS.forEach(function(s){
+        channels[s.key] = { key:s.key, on:false, vol:0.7, el:null, card:null, slider:null, sw:null };
+      });
+
+      function mixMsg(t){
+        document.getElementById("mixMsg").textContent = t || "";
+      }
+      function applyVolumes(){
+        SOUNDS.forEach(function(s){
+          var ch = channels[s.key];
+          if (ch.el) ch.el.volume = Math.max(0, Math.min(1, ch.vol * masterVol * fadeFactor));
+        });
+      }
+      function ensureEl(ch){
+        if (ch.el) return ch.el;
+        var a = new Audio();
+        a.src = AUDIO_SRC[ch.key];
+        a.loop = true;
+        a.preload = "auto";
+        a.volume = ch.vol * masterVol * fadeFactor;
+        ch.el = a;
+        return a;
+      }
+      function syncChannelUI(key){
+        var ch = channels[key];
+        ch.sw.setAttribute("aria-checked", ch.on ? "true" : "false");
+        ch.card.className = "sound-card" + (ch.on ? " on" : "");
+        ch.slider.value = Math.round(ch.vol * 100);
+      }
+      function anyOn(){
+        return SOUNDS.some(function(s){ return channels[s.key].on; });
+      }
+      function renderPlayer(){
+        var onNames = SOUNDS.filter(function(s){ return channels[s.key].on; }).map(function(s){ return s.name; });
+        var bar = document.getElementById("playerBar");
+        if (onNames.length){
+          bar.className = "player show";
+          document.body.classList.add("has-player");
+          document.getElementById("playerNames").textContent = "正在播放 · " + onNames.join("、");
+        } else {
+          bar.className = "player";
+          document.body.classList.remove("has-player");
+        }
+        document.getElementById("playerToggle").textContent = masterOn ? "暂停" : "播放";
+        document.getElementById("masterToggle").textContent = masterOn ? "暂停" : "播放";
+      }
+      function playChannel(ch){
+        var a = ensureEl(ch);
+        a.volume = ch.vol * masterVol * fadeFactor;
+        var p = a.play();
+        if (p && p.catch) p.catch(function(){ mixMsg("有一路声音没能播放出来，检查一下网络后再试试。"); });
+      }
+      function setMaster(on){
+        masterOn = on;
+        SOUNDS.forEach(function(s){
+          var ch = channels[s.key];
+          if (!ch.el) return;
+          if (on && ch.on) playChannel(ch);
+          else ch.el.pause();
+        });
+        renderPlayer();
+      }
+      function setChannel(key, on, fromUser){
+        var ch = channels[key];
+        if (on === ch.on){ syncChannelUI(key); return; }
+        ch.on = on;
+        if (on){
+          if (!masterOn) masterOn = true;
+          playChannel(ch);
+        } else if (ch.el){
+          ch.el.pause();
+        }
+        syncChannelUI(key);
+        renderPlayer();
+        if (fromUser) clearPresetActive();
+      }
+
+      var mixGrid = document.getElementById("mixGrid");
+      SOUNDS.forEach(function(s){
+        var ch = channels[s.key];
+        var card = document.createElement("div");
+        card.className = "sound-card"; card.id = "sc-" + s.key;
+        card.innerHTML =
+          '<div class="sound-top"><span class="sound-name"><span class="s-no">' + s.no + '</span>' + s.name + '</span>'
+          + '<button type="button" class="switch" role="switch" aria-checked="false" aria-label="开关：' + s.name + '"></button></div>'
+          + '<p class="sound-desc">' + s.desc + '</p>'
+          + '<div class="vol-row"><span>小</span><input type="range" min="0" max="100" value="70" aria-label="' + s.name + '音量" /><span>大</span></div>';
+        mixGrid.appendChild(card);
+        ch.card = card;
+        ch.sw = card.querySelector(".switch");
+        ch.slider = card.querySelector("input[type=range]");
+        ch.sw.addEventListener("click", function(){ setChannel(s.key, !ch.on, true); });
+        ch.slider.addEventListener("input", function(){
+          ch.vol = ch.slider.value / 100;
+          if (ch.el) ch.el.volume = Math.max(0, Math.min(1, ch.vol * masterVol * fadeFactor));
+        });
+      });
+
+      var masterBtn = document.getElementById("masterToggle");
+      masterBtn.addEventListener("click", function(){
+        if (!anyOn() && !masterOn){
+          mixMsg("先打开任意一种声音，或者点一个预设组合吧。");
+          return;
+        }
+        setMaster(!masterOn);
+      });
+      document.getElementById("masterVol").addEventListener("input", function(){
+        masterVol = this.value / 100;
+        applyVolumes();
+      });
+      document.getElementById("playerToggle").addEventListener("click", function(){ setMaster(!masterOn); });
+      document.getElementById("playerGo").addEventListener("click", function(){ showView("sound"); });
+
+      /* 预设组合 */
+      var PRESETS = [
+        {name:"海边篝火", mix:{waves:0.75, fire:0.65}},
+        {name:"雨夜自习", mix:{rain:0.7, writing:0.6}},
+        {name:"回到教室", mix:{classroom:0.8, writing:0.45}},
+        {name:"老屋雨夜", mix:{drips:0.8, rain:0.55}},
+        {name:"夏夜乘凉", mix:{crickets:0.7, wind:0.5}}
+      ];
+      var presetRow = document.getElementById("presetRow");
+      PRESETS.forEach(function(p){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "preset-chip"; b.textContent = p.name;
+        b.addEventListener("click", function(){
+          applyMix(p.mix);
+          presetRow.querySelectorAll(".preset-chip").forEach(function(x){ x.classList.remove("active"); });
+          b.classList.add("active");
+          mixMsg("已为你调到「" + p.name + "」，不喜欢可以再单独改每一路。");
+        });
+        presetRow.appendChild(b);
+      });
+      function clearPresetActive(){
+        presetRow.querySelectorAll(".preset-chip").forEach(function(x){ x.classList.remove("active"); });
+      }
+      function applyMix(mix){
+        masterOn = true;
+        SOUNDS.forEach(function(s){
+          var ch = channels[s.key];
+          if (Object.prototype.hasOwnProperty.call(mix, s.key)){
+            ch.vol = mix[s.key];
+            setChannel(s.key, true, false);
+            syncChannelUI(s.key);
+          } else {
+            setChannel(s.key, false, false);
+          }
+        });
+        renderPlayer();
+      }
+
+      /* 按心情推荐组合 */
+      var recoMix = { rain:0.7, drips:0.6 };
+      function renderReco(){
+        var latest = latestEntry();
+        var reasonEl = document.getElementById("recoReason");
+        if (!latest){
+          recoMix = { waves:0.7, wind:0.5 };
+          reasonEl.textContent = "还没有你的心情记录，先给你一组最百搭的：海浪配林间风，什么时候听都不出错。";
+          return;
+        }
+        var tags = latest.tags || [];
+        if (latest.mood <= 2 && tags.indexOf("睡眠")>=0){
+          recoMix = { rain:0.65, drips:0.7, purr:0.55 };
+          reasonEl.textContent = "注意到你最近心情偏低，而且和睡眠有关，为你调了偏助眠的组合：雨声打底，屋檐滴水慢慢落，再加一点猫咪呼噜，陪你把脑子放空。";
+        } else if (latest.mood <= 2){
+          recoMix = { waves:0.7, fire:0.5 };
+          reasonEl.textContent = "注意到你最近心情有点低，为你调了暖暖的一组：海浪慢慢拍岸，篝火在旁边噼啪作响。不用做什么，听着就好。";
+        } else if (latest.mood === 3 && (tags.indexOf("学业")>=0 || tags.indexOf("工作")>=0)){
+          recoMix = { rain:0.6, writing:0.65, keyboard:0.3 };
+          reasonEl.textContent = "看你最近状态平平，手头还有学习/工作的事，为你调了「雨夜自习」氛围：雨声隔开杂念，写字声陪你一起专注。";
+        } else if (latest.mood === 3){
+          recoMix = { classroom:0.7, writing:0.4 };
+          reasonEl.textContent = "最近状态平平，为你调了「回到教室」：低低的讲课声混着写字声，有种被熟悉日常包围的安心感。";
+        } else {
+          recoMix = { wind:0.65, crickets:0.5, waves:0.4 };
+          reasonEl.textContent = "你最近状态不错，为你调了轻盈的一组：林间风、夏夜虫鸣，再垫一层远远的海浪，适合把好心情再延长一会儿。";
+        }
+      }
+      document.getElementById("recoPlay").addEventListener("click", function(){
+        applyMix(recoMix);
+        clearPresetActive();
+        mixMsg("推荐组合已经响起来啦。每一路的音量都还能单独调，调到你最舒服为止。");
+      });
+
+      /* 保存我的配方 */
+      var RECIPE_KEY = "xinqing_recipes_v1";
+      function loadRecipes(){
+        try {
+          var arr = JSON.parse(localStorage.getItem(RECIPE_KEY) || "[]");
+          return Array.isArray(arr) ? arr : [];
+        } catch(e){ return []; }
+      }
+      function saveRecipes(arr){
+        try { localStorage.setItem(RECIPE_KEY, JSON.stringify(arr)); } catch(e){}
+      }
+      function renderRecipes(){
+        var list = document.getElementById("recipeList");
+        var recipes = loadRecipes();
+        list.innerHTML = "";
+        if (!recipes.length){
+          list.innerHTML = '<p style="font-size:13px;color:var(--zen-ink-40);margin:4px 2px 0;">还没有保存的组合。调出一组喜欢的声音，给它起个名字存下来吧。</p>';
+          return;
+        }
+        recipes.forEach(function(r, idx){
+          var names = Object.keys(r.mix).map(function(k){
+            var found = SOUNDS.filter(function(s){ return s.key===k; })[0];
+            return found ? found.name : k;
+          }).join(" + ");
+          var item = document.createElement("div");
+          item.className = "recipe-item";
+          item.innerHTML = '<span class="r-name">' + esc(r.name) + '</span><span class="r-desc">' + esc(names) + '</span>'
+            + '<button type="button" class="r-apply">播放</button>'
+            + '<button type="button" class="r-del">删除</button>';
+          item.querySelector(".r-apply").addEventListener("click", function(){
+            applyMix(r.mix);
+            clearPresetActive();
+            mixMsg("「" + r.name + "」已经响起来了。");
+          });
+          item.querySelector(".r-del").addEventListener("click", function(){
+            var arr = loadRecipes();
+            arr.splice(idx, 1);
+            saveRecipes(arr);
+            renderRecipes();
+            mixMsg("组合「" + r.name + "」已删除。");
+          });
+          list.appendChild(item);
+        });
+      }
+      document.getElementById("recipeSave").addEventListener("click", function(){
+        var mix = {};
+        SOUNDS.forEach(function(s){
+          var ch = channels[s.key];
+          if (ch.on) mix[s.key] = Math.round(ch.vol*100)/100;
+        });
+        if (!Object.keys(mix).length){ mixMsg("先打开至少一种声音，再保存组合哦。"); return; }
+        var nameInput = document.getElementById("recipeName");
+        var name = nameInput.value.trim() || ("我的组合 " + (loadRecipes().length + 1));
+        var arr = loadRecipes();
+        arr.push({ name: name, mix: mix });
+        saveRecipes(arr);
+        nameInput.value = "";
+        renderRecipes();
+        mixMsg("组合「" + name + "」保存好了，下次一键就能回到这个声音里。");
+      });
+      renderRecipes();
+
+      /* 睡眠定时 */
+      var sleepTimer = { totalSec: 0, leftSec: 0, iv: 0 };
+      function fmtLeft(sec){
+        return Math.floor(sec/60) + " 分 " + pad(sec%60) + " 秒";
+      }
+      function markTimerChip(min){
+        document.querySelectorAll("#timerChips .timer-chip").forEach(function(c){
+          c.classList.toggle("active", c.getAttribute("data-min")===String(min));
+        });
+      }
+      function stopSleepTimer(){
+        if (sleepTimer.iv) clearInterval(sleepTimer.iv);
+        sleepTimer.iv = 0; sleepTimer.totalSec = 0; sleepTimer.leftSec = 0;
+        fadeFactor = 1; applyVolumes();
+        document.getElementById("timerLeft").textContent = "";
+        markTimerChip(0);
+      }
+      document.querySelectorAll("#timerChips .timer-chip").forEach(function(chip){
+        chip.addEventListener("click", function(){
+          var min = parseInt(chip.getAttribute("data-min"), 10);
+          if (!min){ stopSleepTimer(); mixMsg("睡眠定时已关闭。"); return; }
+          if (!anyOn()){ mixMsg("先打开声音，再设定时吧。"); return; }
+          if (sleepTimer.iv) clearInterval(sleepTimer.iv);
+          fadeFactor = 1; applyVolumes();
+          sleepTimer.totalSec = min * 60;
+          sleepTimer.leftSec = sleepTimer.totalSec;
+          markTimerChip(min);
+          document.getElementById("timerLeft").textContent = "还剩 " + fmtLeft(sleepTimer.leftSec);
+          mixMsg("已设定 " + min + " 分钟睡眠定时。安心睡，声音会自己轻轻退场。");
+          sleepTimer.iv = setInterval(function(){
+            sleepTimer.leftSec--;
+            if (sleepTimer.leftSec <= 15 && sleepTimer.leftSec > 0){
+              fadeFactor = sleepTimer.leftSec / 15;
+              applyVolumes();
+            }
+            if (sleepTimer.leftSec <= 0){
+              clearInterval(sleepTimer.iv); sleepTimer.iv = 0;
+              document.getElementById("timerLeft").textContent = "";
+              SOUNDS.forEach(function(s){ setChannel(s.key, false, false); });
+              setMaster(false);
+              fadeFactor = 1;
+              markTimerChip(0);
+              mixMsg("定时到了，声音已经轻轻停下。晚安，好梦。");
+              renderPlayer();
+              return;
+            }
+            document.getElementById("timerLeft").textContent = "还剩 " + fmtLeft(sleepTimer.leftSec);
+          }, 1000);
+        });
+      });
+
+      /* ================= 总渲染 ================= */
+      function renderAll(){
+        renderHead();
+        renderTodayDone();
+        renderChart();
+        renderAnalysis();
+        renderReco();
+      }
+      var existing = entryOn(todayStr());
+      if (existing) fillFormFrom(existing);
+      renderAll();
+      breathRender();
+      renderPlayer();
+    })();
+    </script>
+  </body>
+</html>
